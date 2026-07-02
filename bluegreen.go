@@ -60,8 +60,20 @@ func New(ctx context.Context, next http.Handler, config *Config, name string) (h
 			TLSClientConfig: &tls.Config{
 				InsecureSkipVerify: true,
 			},
+			ForceAttemptHTTP2: false,
 		},
 		Rewrite: targetProxy.RewriteProxy(),
+		ModifyResponse: func(resp *http.Response) error {
+			slog.Info("STATUS",
+				"status", resp.Status,
+				"upgrade", resp.Header.Get("Upgrade"),
+				"connection", resp.Header.Get("Connection"),
+			)
+			return nil
+		},
+		ErrorHandler: func(rw http.ResponseWriter, req *http.Request, err error) {
+			slog.Error("proxy", "err", err)
+		},
 	}
 
 	bg := pkg.New(next, proxy, name)

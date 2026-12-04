@@ -15,7 +15,7 @@ type BlueGreen struct {
 
 func (bg *BlueGreen) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	// Evita loop
-	fmt.Fprintln(os.Stdout, "req", req)
+	// fmt.Fprintln(os.Stdout, "req", req)
 	if req.Header.Get("X-Slot") != "" {
 		http.NotFound(rw, req)
 		return

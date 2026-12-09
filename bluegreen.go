@@ -24,7 +24,7 @@ type Config struct {
 
 func CreateConfig() *Config {
 	return &Config{
-		TraefikProxyURL: "https://traefik.traefik-controller.svc.cluster.local:443",
+		TraefikProxyURL: "https://127.0.0.1:8443",
 		CacheTTL:        "60",
 		RedisPort:       "6379",
 	}

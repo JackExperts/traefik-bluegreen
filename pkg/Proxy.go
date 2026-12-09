@@ -39,6 +39,7 @@ func (p *Proxy) RewriteProxy() func(*httputil.ProxyRequest) {
 		}
 
 		pr.Out.Header.Set("X-Slot", slot)
+		pr.Out.Header["X-Forwarded-For"] = pr.In.Header["X-Forwarded-For"]
 
 		pr.SetXForwarded()
 	}
